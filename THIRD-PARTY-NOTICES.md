@@ -1,6 +1,6 @@
 # 出典と第三者の権利表示
 
-このリポジトリの skill が元にした資料と、そのライセンスの扱いを記す。出典のある skill は、skill のディレクトリにも NOTICE を置き、出典と著作権表示を記す。SKILL.md には出典を書かない。skill のディレクトリだけが配布されても表示が付いて回り、skill を読み込むときの分量は増えない。
+このリポジトリの skill が元にした資料と、そのライセンスの扱いを記す。出典のある skill は、skill のディレクトリにも NOTICE を置き、出典、著作権表示、許諾表示を記す。SKILL.md には出典を書かない。skill のディレクトリだけが配布されても表示が付いて回り、skill を読み込むときの分量は増えない。
 
 ## ライセンス
 
@@ -13,8 +13,6 @@
 | openai/codex-plugin-cc https://github.com/openai/codex-plugin-cc | adversarial review のプロンプトと review 出力のスキーマ（無改変の写し）、review の作業手順（Codex CLI の呼び出しとして書き直した派生物） | ファイルごとの由来と改変の有無は codex-cli/NOTICE に記す | Apache-2.0（Copyright 2026 OpenAI） |
 
 ## japanese-refinement
-
-MIT の出典の著作権表示と許諾表示は japanese-refinement/NOTICE に記す。
 
 | 出典 | 取り込んだもの | 取り込み方 | ライセンス |
 |---|---|---|---|

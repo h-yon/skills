@@ -1,7 +1,7 @@
 japanese-refinement skill
 Copyright (c) 2026 Hibiki Yonahara
 
-この skill は MIT License で提供する。SKILL.md の規範は次の資料を元にしている。
+この skill は MIT License で提供する。SKILL.md の規範の出典は次のとおり。
 
 - 文章規範の各節は、k16shikano の gist「日本語技術文書の文章規範」（Unlicense）を元にしている。 https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d
 - 「生成残渣の除去」「推敲時の点検」「出力の作法」は、kotek-7/dotfiles の sanitize-artifacts から着想を得て、表現と例を独立に書き起こした。原典にライセンス表記はない。 https://github.com/kotek-7/dotfiles/blob/main/dot_agents/skills/sanitize-artifacts/SKILL.md
