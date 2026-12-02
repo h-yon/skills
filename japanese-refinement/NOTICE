@@ -1,0 +1,38 @@
+japanese-refinement skill
+Copyright (c) 2026 Hibiki Yonahara
+
+この skill は MIT License で提供する。SKILL.md の規範は次の資料を元にしている。
+
+- 文章規範の各節は、k16shikano の gist「日本語技術文書の文章規範」（Unlicense）を元にしている。 https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d
+- 「生成残渣の除去」「推敲時の点検」「出力の作法」は、kotek-7/dotfiles の sanitize-artifacts から着想を得て、表現と例を独立に書き起こした。原典にライセンス表記はない。 https://github.com/kotek-7/dotfiles/blob/main/dot_agents/skills/sanitize-artifacts/SKILL.md
+- 比喩動詞と術語の直訳の語彙、話し言葉の範囲、擬人化の境界、含みを残す規則、定型の導入と結び、数の宣言、目的や理由の切り出し、間を作るだけの読点、太字の表示、補助動詞と形式名詞の表記は、nanaism/yomiyasu（MIT）を参考にし、文面と例文はこの skill の粒度で書き起こした。 https://github.com/nanaism/yomiyasu
+- 英語に訳し戻す判定、エンジニアの話し言葉と定着の判定基準、チャットの返答の名残、先回りの打ち消し、動作の名詞化、条件の消えた結論、二重否定と条件の入れ子、同じ型の反復、演出の語の外し方は、coji/natural-japanese（MIT）を参考にし、同様に書き起こした。 https://github.com/coji/natural-japanese
+- 「推敲時の点検」の直す深さと意味の照合は、AnIT012/nihongo（MIT）の推敲の深さの段階と、技術文書で意味を守る点検項目を参考にし、同様に書き起こした。 https://github.com/AnIT012/nihongo
+
+MIT の出典の著作権表示は次のとおり。許諾表示は三者とも同じ MIT License の本文であり、その下に一度だけ記す。
+
+  Copyright (c) 2026 nanaism
+  Copyright (c) 2026 coji
+  Copyright (c) 2026 AnIT012
+
+--------------------------------------------------------------------------
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------
