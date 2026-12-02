@@ -9,4 +9,4 @@ Claude Code と Codex CLI で使う Agent Skills。
 
 ## ライセンス
 
-既定は MIT（LICENSE）。codex-cli/ は openai/codex-plugin-cc 由来の資料を含むため Apache License 2.0 で、codex-cli/LICENSE と codex-cli/NOTICE に従う。各 skill が元にした資料とその扱いは THIRD-PARTY-NOTICES.md にある。
+既定は MIT（LICENSE）。codex-cli/ は openai/codex-plugin-cc 由来の資料を含むため Apache License 2.0 で、codex-cli/LICENSE と codex-cli/NOTICE に従う。各 skill が元にした資料とその扱いは THIRD-PARTY-NOTICES.md にあり、出典の著作権表示と許諾表示は各 skill のディレクトリの NOTICE（japanese-refinement/NOTICE など）にある。

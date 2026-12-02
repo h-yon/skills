@@ -1,5 +1,4 @@
 japanese-refinement skill
-Copyright (c) 2026 Hibiki Yonahara
 
 この skill は MIT License で提供する。SKILL.md の規範の出典は次のとおり。
 
@@ -9,8 +8,9 @@ Copyright (c) 2026 Hibiki Yonahara
 - 英語に訳し戻す判定、エンジニアの話し言葉と定着の判定基準、チャットの返答の名残、先回りの打ち消し、動作の名詞化、条件の消えた結論、二重否定と条件の入れ子、同じ型の反復、演出の語の外し方は、coji/natural-japanese（MIT）を参考にし、同様に書き起こした。 https://github.com/coji/natural-japanese
 - 「推敲時の点検」の直す深さと意味の照合は、AnIT012/nihongo（MIT）の推敲の深さの段階と、技術文書で意味を守る点検項目を参考にし、同様に書き起こした。 https://github.com/AnIT012/nihongo
 
-MIT の出典の著作権表示は次のとおり。許諾表示は三者とも同じ MIT License の本文であり、その下に一度だけ記す。
+この skill と MIT の出典の著作権表示は次のとおり。下に記す MIT License の許諾表示は、これらすべてに共通する。
 
+  Copyright (c) 2026 Hibiki Yonahara
   Copyright (c) 2026 nanaism
   Copyright (c) 2026 coji
   Copyright (c) 2026 AnIT012
