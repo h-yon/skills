@@ -4,7 +4,7 @@
 
 ## 変換の中身
 
-- 背景色か枠線のある要素は四角形（角丸）になる。枠線が 4 辺とも同じなら図形の線、違うなら辺ごとの細い四角形。`outline`（注目の枠）は、線だけの角丸の図形としてほかの要素より上に置く
+- 背景色か枠線のある要素は四角形（角丸）になる。枠線が 4 辺とも同じなら図形の線になり、違うなら辺ごとの細い四角形になる。`outline`（注目の枠）は、線だけの角丸の図形としてほかの要素より上に置く
 - 文字は、直下に文字を持つ要素ごとに 1 つのテキストボックスになる。中のインラインの子（`b`、`a`、色付きの `span`）は同じ箱の run になる。HTML で実際に折り返している位置で改行を入れる
 - マーカー（`.mk`）とインラインの背景色は、文字の highlight になる。Google スライドでは文字の高さいっぱいの帯になる
 - ページ間リンクは、下線を外したただの文字になる（Google スライドでは押せない）
@@ -35,7 +35,7 @@
 上げ直すとファイルが別になり、URL が変わる。ユーザーがスピーカーノートに議事録を書いていることもあるので、小さな直しは上げ直さずに同じファイルの中で行う。
 
 - 対象の要素を探すときは、`read_presentation` にフィールドを絞ったマスクを、ドット区切りで 1 項目ずつ渡す（例：`slides.pageElements.shape.text.textElements.textRun.content`）。括弧の入れ子のマスクは「invalid argument」で失敗する。結果が大きいとファイルに保存されるので、`jq` で絞る
-- 文字の直しは `update_presentation` の `deleteText` と `insertText`。`insertText` で入れた文字は元の書式を引き継がないので、続けて `updateTextStyle` で書体、大きさ、色、太さを揃える
+- 文字は `update_presentation` の `deleteText` と `insertText` で直す。`insertText` で入れた文字は元の書式を引き継がないので、続けて `updateTextStyle` で書体、大きさ、色、太さを揃える
 - 位置や大きさの小さなずれは `updatePageElementTransform` で直す
 - どのリクエストにも `writeControl.requiredRevisionId` を付ける
 - 同じ直しを `deck.html` にも入れる（正は HTML）
