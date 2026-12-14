@@ -23,14 +23,18 @@ const toData = (p: string) => {
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return `data:${mime};base64,${btoa(bin)}`;
 };
-html = html.replace(/src="(img\/[^"]+)"/g, (_, p) => `src="${toData(p)}"`);
-if (/src="img\//.test(html)) throw new Error("埋め込めていない img/ の画像が残っている");
+html = html.replace(/src=(["'])(?:\.\/)?(img\/[^"']+)\1/g, (_, _q, p) => `src="${toData(decodeURI(p))}"`);
+const left = [...html.matchAll(/<img[^>]+src=["']?(?!data:)([^"'\s>]+)/g)].map((m) => m[1]);
+if (left.length) throw new Error(`埋め込めていない画像が残っている（img/ に置いて参照する）: ${left.join(", ")}`);
 
 // 更新日時を <html data-stamp> に入れる。表紙と <title> はこの値で描かれる
 const s = stamp();
 html = html.replace(/<html([^>]*)>/, (_, attrs) => `<html${attrs.replace(/\s*data-stamp="[^"]*"/, "")} data-stamp="${s}">`);
 
-const title = html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/（[^（）]*更新）$/, "").trim() || "deck";
+const entities: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+// ファイル名に使えない文字は - にする
+const title = html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/（[^（）]*更新）$/, "")
+  .replace(/&(amp|lt|gt|quot|#39);/g, (e) => entities[e]).replace(/[\/\\:*?"<>|]/g, "-").trim() || "deck";
 const name = Deno.args[1] ?? `${title}.html`;
 await Deno.mkdir(out, { recursive: true });
 await Deno.writeTextFile(`${out}/${name}`, html);

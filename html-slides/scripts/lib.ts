@@ -1,6 +1,7 @@
 // html-slides のスクリプトが共通で使う部品
 import { chromium, type Browser, type Page } from "playwright";
 import { dirname, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 export type Opened = { browser: Browser; page: Page; deck: string; dir: string; out: string };
 
@@ -33,7 +34,7 @@ export async function openDeck(arg: string | undefined, opts: { scale?: number; 
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: opts.scale ?? 1 });
   if (opts.stamp) await page.addInitScript((s) => { (window as unknown as { __STAMP__: string }).__STAMP__ = s; }, opts.stamp);
   await page.emulateMedia({ media: "print" });
-  await page.goto(`file://${deck}`, { waitUntil: "networkidle" });
+  await page.goto(pathToFileURL(deck).href, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const missing = await page.evaluate(() => {
     const family = getComputedStyle(document.body).fontFamily.split(",")[0].replace(/["']/g, "").trim();
