@@ -3,11 +3,12 @@
 // img、svg、疑似要素で描いた部品だけは、3 倍の解像度で撮った画像にする
 // 使い方: deno run -A <skill>/scripts/gslides.ts [deck.html]
 // 出力: out/deck.pptx（zip -9 で詰め直したもの）、out/gslides-parts/（画像にした部品）
-import pptxgen from "pptxgenjs";
+import pptxgenModule from "pptxgenjs";
 import { mainSlides, openDeck, run, stamp } from "./lib.ts";
 
-// Google スライドに変換したときの補正。和文は字幅が少し広がり、行間は倍率で指定しないと重なる
-// shortcut: Noto Sans JP で実測した値。LINE Seed JP で Google スライドに変換して測り直したら更新する
+// Google スライドに変換したときの補正。行間は倍率で指定する（pt の固定値だと行が重なる）
+// LINE Seed JP では、0.83 で HTML と同じ行の位置になり、字幅も HTML と同じだった（2026-12）。
+// 書体を変えたときは、字幅の広がる書体（Noto Sans JP など）でも折り返さないよう、テキストボックスに余裕を残す
 const LINE_SPACING = 0.83;
 const WIDTH_EXTRA = 0.12;
 
@@ -23,9 +24,10 @@ const parts = `${out}/gslides-parts`;
 await Deno.remove(parts, { recursive: true }).catch(() => {});
 await Deno.mkdir(parts, { recursive: true });
 
-// shortcut: Deno が pptxgenjs の型を名前空間として読み、コンストラクタとして扱えないので any にしている。型が直ったら外す
-// deno-lint-ignore no-explicit-any
-const pptx: any = new (pptxgen as any)();
+// Deno は pptxgenjs の型を CommonJS として読み、クラスを default の一段下に見る。実行時の default はクラスそのもの
+type Pres = InstanceType<typeof pptxgenModule.default>;
+const PptxGenJS = pptxgenModule as unknown as new () => Pres;
+const pptx = new PptxGenJS();
 pptx.layout = "LAYOUT_WIDE";
 const PX = 13.333 / 1920; // 1920px を 13.333 インチに
 const PT = 0.5; // 1px を 0.5pt に
