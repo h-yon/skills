@@ -42,7 +42,7 @@ body { font-family: var(--f); font-weight: 400; color: var(--ink); background: #
 }
 @media print { .page { display: contents; } }
 
-/* ===== 骨組み：バー → ラベル → タイトル。リードと本文は同じ左端。左右の余白は 120px（左はバーの分 32px 足す） ===== */
+/* ===== 骨組み：バー → ラベル（付けるとき） → タイトル。リードと本文は同じ左端。左右の余白は 120px（左はバーの分 32px 足す） ===== */
 .bar { position: absolute; left: 120px; top: 72px; width: 8px; height: 48px; background: var(--a); }
 .head { position: absolute; left: 152px; right: 120px; top: 64px; height: 64px; display: flex; align-items: center; gap: 24px; }
 .head h1 { font: 700 44px/64px var(--f); white-space: nowrap; }
@@ -58,8 +58,8 @@ body { font-family: var(--f); font-weight: 400; color: var(--ink); background: #
 .tag[data-sec="red"]  { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
 .tag[data-sec="blue"] { background: #EEF2FF; border-color: #C7D2FE; color: #4338CA; }
 .tag[data-sec="gray"] { background: #F3F4F6; border-color: #D1D5DB; color: #4B5563; }
-/* 相談済みの印。ラベルの横に置く */
-.done { flex: none; height: 40px; padding: 0 16px; display: flex; align-items: center; border-radius: 20px; background: var(--ink); color: #fff; font: 700 22px/1 var(--f); }
+/* 状態の印（相談済み、検討中など）。読み手にとって意味のある状態だけ、タイトルの左（ラベルがあればその横）に置く */
+.state { flex: none; height: 40px; padding: 0 16px; display: flex; align-items: center; border-radius: 20px; background: var(--ink); color: #fff; font: 700 22px/1 var(--f); }
 
 /* マーカー。強のページのリードに1か所だけ */
 .mk { background: linear-gradient(180deg, transparent 52%, var(--mk) 52%); }
@@ -93,7 +93,7 @@ ol.pts b { display: block; font-weight: 700; }
 .arrow { flex: none; width: 56px; height: 8px; background: var(--line); position: relative; }
 .arrow::after { content: ''; position: absolute; right: -4px; top: -12px; border: 16px solid transparent; border-left: 22px solid var(--line); border-right: 0; }
 
-/* 表紙：左のアクセントの面に、サービス名・プロジェクト名と月・更新日時 */
+/* 表紙：左のアクセントの面に、誰の資料か、何についての資料か（時期を添える）、更新日時 */
 .cover .face { position: absolute; left: 0; top: 0; bottom: 0; width: 640px; background: var(--a); }
 .cover .who { position: absolute; left: 120px; right: 64px; bottom: 96px; display: flex; flex-direction: column; gap: 12px; }
 .cover .svc { font: 700 44px/1.2 var(--f); }
@@ -138,8 +138,8 @@ ol.pts b { display: block; font-weight: 700; }
 <section class="slide cover" id="cover" data-strength="calm">
   <div class="face">
     <div class="who">
-      <p class="svc">サービス名</p>
-      <p class="prj">プロジェクト名　2026年12月</p>
+      <p class="svc">組織やサービスの名前</p>
+      <p class="prj">対象の名前　2026年12月</p>
       <p class="stamp" data-stamp></p>
     </div>
   </div>
@@ -196,7 +196,7 @@ ol.pts b { display: block; font-weight: 700; }
 
 <section class="slide" id="issue" data-strength="strong">
   <div class="bar"></div>
-  <div class="head"><span class="tag" data-sec="blue">論点1</span><span class="done">相談済み</span><h1>問いをタイトルにする</h1></div>
+  <div class="head"><span class="tag" data-sec="blue">論点1</span><span class="state">相談済み</span><h1>問いをタイトルにする</h1></div>
   <div class="rule"></div>
   <p class="lead">案を並べ、推奨に印を付ける。<br>相談で出た方向は中の箱に書く（<a class="pref" href="#premise"></a>）</p>
   <div class="main" style="top:420px; bottom:auto; height:400px">
