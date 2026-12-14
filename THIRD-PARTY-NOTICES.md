@@ -16,8 +16,8 @@
 
 | 出典 | 取り込んだもの | 取り込み方 | ライセンス |
 |---|---|---|---|
-| yoshitakagiii/natural-slides https://github.com/yoshitakagiii/natural-slides | デザインの規範（ページの骨組み、強弱、色の役割、余白、強調、要点の並べ方、図の型と組み方、データのグラフ、アイコン、改行、やらないこと、仕上げの目視、最終チェック） | HTML を正として Google スライドに変換する前提に合わせて改変した。Canva、SNS 向けの縦長、テンプレート、アーティファクトからの書き出しの節は取り込んでいない | MIT（Copyright (c) 2026 Yoshitaka Takagi） |
-| yuu551/jinno-slide-kit https://github.com/yuu551/jinno-slide-kit | 一つの具体例を全ページで通す規範、ページの役割、タイトルとリードと図の分担、入出力で濃さを作る規範、構造の検査（タイトルの句読点と重複、リードの行数、同じ形のページの連続、大きな数字の並び、通し番号）、タイトルとリードの一覧 | 規則を参考にし、文面とコードはこの skill に合わせて書き起こした | MIT（Copyright (c) 2026 Yudai Jinno） |
+| yoshitakagiii/natural-slides https://github.com/yoshitakagiii/natural-slides | デザインの規範（ページの骨組み、強弱、色の役割、余白、強調、要点の並べ方、図の型と組み方、データのグラフ、アイコン、改行、やらないこと、仕上げの目視、最終チェック） | HTML で資料を作り、そこから Google スライドに変換する前提に合わせて改変した。Canva、SNS 向けの縦長のスライド、テンプレート、スライド型アーティファクトからの書き出しの節は取り込んでいない | MIT（Copyright (c) 2026 Yoshitaka Takagi） |
+| yuu551/jinno-slide-kit https://github.com/yuu551/jinno-slide-kit | 資料の組み立ての規範（一つの具体例を全ページで通す、ページの役割を決める、タイトルとリードと図で受け持ちを分ける、入出力で濃さを作る）と、検査の規則（タイトルの句読点と重複、リードの行数、同じ形のページの連続、大きな数字の並び、通し番号）、タイトルとリードの一覧の出力 | 規則を参考にし、文面とコードはこの skill に合わせて書き起こした | MIT（Copyright (c) 2026 Yudai Jinno） |
 
 ## japanese-refinement
 
