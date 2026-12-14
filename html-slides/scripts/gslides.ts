@@ -256,8 +256,9 @@ for (let i = 0; i < count; i++) {
       await page.screenshot({ path: file, fullPage: true, clip: { x: origin.x + it.x, y: origin.y + it.y, width: it.w, height: it.h } });
       slide.addImage({ path: file, ...pos });
     } else {
-      // 和文は変換後に字幅が広がるので、揃えと反対の側に余裕を取る
-      const extra = Math.max(it.w * WIDTH_EXTRA, 24);
+      // 字幅が広がる書体に変えても折り返さないよう、揃えと反対の側に余裕を取る。余裕はスライドの外に出さない
+      const room = it.align === "right" ? it.x : it.align === "center" ? 2 * Math.min(it.x, 1920 - it.x - it.w) : 1920 - it.x - it.w;
+      const extra = Math.max(0, Math.min(Math.max(it.w * WIDTH_EXTRA, 24), room));
       const x = it.align === "right" ? it.x - extra : it.align === "center" ? it.x - extra / 2 : it.x;
       const textRuns = it.runs.map((r) => ({
         text: r.text,
