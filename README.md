@@ -5,6 +5,7 @@ Claude Code と Codex CLI で使う Agent Skills。
 | skill | 用途 |
 |---|---|
 | codex-cli | Codex CLI にコーディング作業やレビューを委任する |
+| html-slides | 日本語のスライド資料を HTML で作り、1 ファイル版と Google スライドに書き出す |
 | japanese-refinement | 日本語文書の執筆と推敲の規範 |
 
 ## ライセンス
