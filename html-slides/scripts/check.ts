@@ -46,6 +46,8 @@ const report: Report = await page.evaluate(() => {
       if (r.width === 0 || r.height === 0) continue;
       if (cs.overflow === "visible" && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && el.clientWidth > 0 && text(el))
         push(p, "error", "overflow", `中身が箱からはみ出している: ${label(el)}（${el.scrollWidth}×${el.scrollHeight} > ${el.clientWidth}×${el.clientHeight}）`);
+      else if (cs.overflow !== "visible" && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && el.clientWidth > 0 && text(el))
+        push(p, "error", "overflow", `箱に収まらず文字が切れている: ${label(el)}（${el.scrollWidth}×${el.scrollHeight} > ${el.clientWidth}×${el.clientHeight}）`);
       if (r.right > sr.right + 2 || r.bottom > sr.bottom + 2 || r.left < sr.left - 2 || r.top < sr.top - 2) {
         if (!el.closest(".face")) push(p, "error", "overflow", `ページの外に出ている: ${label(el)}`);
       }
@@ -97,12 +99,20 @@ const report: Report = await page.evaluate(() => {
 
     // 和文と英数字の間の半角スペース（英単語どうしの間とコードの中は対象外。製品名の一部なら残してよい）
     const J = "[\\u3040-\\u30ff\\u3400-\\u9fff\\uff01-\\uff60々〆ー]";
-    // 前後を消費しない書き方にして、「で 1 行」のように続くスペースを両方拾う
-    const spaced = new RegExp(`(?<=${J}) +(?=[A-Za-z0-9])|(?<=[A-Za-z0-9%]) +(?=${J})`, "g");
-    const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+    // 前後を消費しない書き方にして、「で 1 行」のように続くスペースを両方拾う。ソースの改行も表示では空白になるので含める
+    const spaced = new RegExp(`(?<=${J})[ \\t\\n\\r\\f]+(?=[A-Za-z0-9(\\[])|(?<=[A-Za-z0-9%)\\]])[ \\t\\n\\r\\f]+(?=${J})`, "g");
+    // 要素の境目（<b>AI</b> 台帳）をまたいで拾うため、文字をブロックごとにつなげて照合する。<br> は区切りの | にする
+    const flow = new Map<Element, string>();
+    const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-      if (n.parentElement!.closest("code, pre, [data-stamp]")) continue;
-      const t = n.textContent ?? "";
+      const host = n.nodeType === 1 ? n as Element : n.parentElement!;
+      if (n.nodeType === 1 && host.tagName !== "BR") continue;
+      if (host.closest("code, pre, [data-stamp]")) continue;
+      let blk = n.nodeType === 1 ? host.parentElement! : host;
+      while (blk !== s && getComputedStyle(blk).display === "inline") blk = blk.parentElement!;
+      flow.set(blk, (flow.get(blk) ?? "") + (n.nodeType === 1 ? "|" : n.textContent ?? ""));
+    }
+    for (const t of flow.values()) {
       for (const m of t.matchAll(spaced)) {
         const at = m.index ?? 0;
         push(p, "warn", "spacing", `和文と英数字の間に半角スペース: 「${t.slice(Math.max(0, at - 4), at + m[0].length + 4)}」（製品名の一部でなければ詰める）`);
