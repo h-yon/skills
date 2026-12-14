@@ -95,6 +95,20 @@ const report: Report = await page.evaluate(() => {
       if (img.naturalWidth > r.width * 4) push(p, "warn", "image", `画素数が大きすぎる（表示幅の 4 倍超）: ${src}（表示 ${Math.round(r.width)}px、元 ${img.naturalWidth}px）`);
     }
 
+    // 和文と英数字の間の半角スペース（英単語どうしの間とコードの中は対象外。製品名の一部なら残してよい）
+    const J = "[\\u3040-\\u30ff\\u3400-\\u9fff\\uff01-\\uff60々〆ー]";
+    // 前後を消費しない書き方にして、「で 1 行」のように続くスペースを両方拾う
+    const spaced = new RegExp(`(?<=${J}) +(?=[A-Za-z0-9])|(?<=[A-Za-z0-9%]) +(?=${J})`, "g");
+    const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (n.parentElement!.closest("code, pre, [data-stamp]")) continue;
+      const t = n.textContent ?? "";
+      for (const m of t.matchAll(spaced)) {
+        const at = m.index ?? 0;
+        push(p, "warn", "spacing", `和文と英数字の間に半角スペース: 「${t.slice(Math.max(0, at - 4), at + m[0].length + 4)}」（製品名の一部でなければ詰める）`);
+      }
+    }
+
     // タイトル
     const h1 = s.querySelector(".head h1, .cover h1");
     const title = text(h1);

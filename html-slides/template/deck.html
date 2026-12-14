@@ -42,15 +42,15 @@ body { font-family: var(--f); font-weight: 400; color: var(--ink); background: #
 }
 @media print { .page { display: contents; } }
 
-/* ===== 骨組み：バー → ラベル → タイトル。リードと本文は同じ左端 ===== */
-.bar { position: absolute; left: 160px; top: 72px; width: 8px; height: 48px; background: var(--a); }
-.head { position: absolute; left: 192px; right: 160px; top: 64px; height: 64px; display: flex; align-items: center; gap: 24px; }
+/* ===== 骨組み：バー → ラベル → タイトル。リードと本文は同じ左端。左右の余白は 120px（左はバーの分 32px 足す） ===== */
+.bar { position: absolute; left: 120px; top: 72px; width: 8px; height: 48px; background: var(--a); }
+.head { position: absolute; left: 152px; right: 120px; top: 64px; height: 64px; display: flex; align-items: center; gap: 24px; }
 .head h1 { font: 700 44px/64px var(--f); white-space: nowrap; }
-.rule { position: absolute; left: 160px; right: 160px; top: 152px; height: 1px; background: var(--hair); }
-.lead { position: absolute; left: 192px; right: 240px; top: 196px; font: 700 38px/1.5 var(--f); }
-.main { position: absolute; left: 192px; right: 240px; top: 380px; bottom: 140px; display: flex; gap: 64px; }
-.pno { position: absolute; right: 160px; bottom: 48px; font: 400 24px/1 var(--f); color: var(--weak); }
-.src { position: absolute; left: 192px; bottom: 52px; font: 400 22px/1 var(--f); color: var(--sub); }
+.rule { position: absolute; left: 120px; right: 120px; top: 152px; height: 1px; background: var(--hair); }
+.lead { position: absolute; left: 152px; right: 120px; top: 196px; font: 700 38px/1.5 var(--f); }
+.main { position: absolute; left: 152px; right: 120px; top: 380px; bottom: 140px; display: flex; gap: 64px; }
+.pno { position: absolute; right: 120px; bottom: 48px; font: 400 24px/1 var(--f); color: var(--weak); }
+.src { position: absolute; left: 152px; bottom: 52px; font: 400 22px/1 var(--f); color: var(--sub); }
 
 /* セクションのラベル。幅は資料の中で固定する（--tag-w をいちばん長いラベルに合わせる） */
 .tag { --tag-w: 300px; flex: none; width: var(--tag-w); height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -103,7 +103,7 @@ ol.pts b { display: block; font-weight: 700; }
 .cover .promise { position: absolute; left: 760px; top: 600px; font: 700 36px/1.5 var(--f); }
 
 /* 目次 */
-.toc { position: absolute; left: 192px; right: 240px; top: 260px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 48px; }
+.toc { position: absolute; left: 152px; right: 120px; top: 260px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 48px; }
 .toc li { display: flex; align-items: center; gap: 32px; font: 700 40px/1.4 var(--f); }
 .toc .n { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 6px solid var(--a); display: flex; align-items: center; justify-content: center; font: 700 30px/1 var(--f); }
 .toc .p { font: 400 30px/1 var(--f); color: var(--sub); }
