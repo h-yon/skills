@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "playwright": "npm:playwright@^1.66.0",
+    "pptxgenjs": "npm:pptxgenjs@^4.0.1"
+  },
+  "compilerOptions": { "lib": ["deno.ns", "dom", "dom.iterable", "esnext"] },
+  "lock": { "frozen": true }
+}

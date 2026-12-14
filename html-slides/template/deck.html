@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料名</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=block" rel="stylesheet">
+<style>
+/* ===== 既定値。資料ごとに変える値は deck.md の「ブランドの差分」に書き、ここを差し替える ===== */
+:root {
+  --f: "LINE Seed JP",
+       "Hiragino Sans",                    /* macOS / iOS */
+       "BIZ UDPGothic", "Meiryo",          /* Windows */
+       "Noto Sans CJK JP", "Noto Sans JP", /* Android / Linux */
+       sans-serif;
+  --a: #84CC16;                                        /* アクセント */
+  --a-ink: #4D7C0F;                                    /* アクセントを文字に使うとき */
+  --a-35: color-mix(in srgb, var(--a) 35%, #fff);      /* 中の箱の枠、補助の線 */
+  --a-8: color-mix(in srgb, var(--a) 8%, #fff);        /* 強・中の箱の面 */
+  --ink: #3C3C3C; --sub: #6B6B6B; --weak: #9A9A9A;
+  --frame: #DDDBD5; --cell: #F5F5F3; --hair: #E6E4DE;
+  --line: #A3A5A8; --mk: #F9DC72; --hl: #E5B521;
+}
+
+/* ===== ページ ===== */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--f); font-weight: 400; color: var(--ink); background: #fff; }
+@page { size: 1920px 1080px; margin: 0; }
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; break-after: page; }
+.slide p, .slide h1, .slide h2, .slide h3, .slide ol, .slide ul { margin: 0; }
+
+/* 画面では 1 ページずつ縮小して見せる。印刷と PDF は原寸のまま */
+@media screen {
+  html { scroll-snap-type: y proximity; scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { background: #E6E4DE; }
+  .page { width: 100%; height: var(--vh, 100vh); display: flex; align-items: center; justify-content: center; scroll-snap-align: start; }
+  .page > .slide { zoom: var(--fit, .5); box-shadow: 0 0 0 1px #D0CEC8; }
+}
+@media print { .page { display: contents; } }
+
+/* ===== 骨組み：バー → ラベル → タイトル。リードと本文は同じ左端 ===== */
+.bar { position: absolute; left: 160px; top: 72px; width: 8px; height: 48px; background: var(--a); }
+.head { position: absolute; left: 192px; right: 160px; top: 64px; height: 64px; display: flex; align-items: center; gap: 24px; }
+.head h1 { font: 700 44px/64px var(--f); white-space: nowrap; }
+.rule { position: absolute; left: 160px; right: 160px; top: 152px; height: 1px; background: var(--hair); }
+.lead { position: absolute; left: 192px; right: 240px; top: 196px; font: 700 38px/1.5 var(--f); }
+.main { position: absolute; left: 192px; right: 240px; top: 380px; bottom: 140px; display: flex; gap: 64px; }
+.pno { position: absolute; right: 160px; bottom: 48px; font: 400 24px/1 var(--f); color: var(--weak); }
+.src { position: absolute; left: 192px; bottom: 52px; font: 400 22px/1 var(--f); color: var(--sub); }
+
+/* セクションのラベル。幅は資料の中で固定する（--tag-w をいちばん長いラベルに合わせる） */
+.tag { --tag-w: 300px; flex: none; width: var(--tag-w); height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 24px; border: 4px solid var(--a-35); background: var(--a-8); color: var(--a-ink); font: 700 24px/1 var(--f); white-space: nowrap; }
+.tag[data-sec="red"]  { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
+.tag[data-sec="blue"] { background: #EEF2FF; border-color: #C7D2FE; color: #4338CA; }
+.tag[data-sec="gray"] { background: #F3F4F6; border-color: #D1D5DB; color: #4B5563; }
+/* 相談済みの印。ラベルの横に置く */
+.done { flex: none; height: 40px; padding: 0 16px; display: flex; align-items: center; border-radius: 20px; background: var(--ink); color: #fff; font: 700 22px/1 var(--f); }
+
+/* マーカー。強のページのリードに1か所だけ */
+.mk { background: linear-gradient(180deg, transparent 52%, var(--mk) 52%); }
+
+/* ページ間リンク。番号は開いたときに振る */
+a.pref { color: inherit; text-decoration: underline; text-decoration-color: var(--a); text-underline-offset: 6px; }
+
+/* ===== 箱の強調の 3 段 ===== */
+.box { border: 7px solid; border-radius: 24px; padding: 36px 44px; display: flex; flex-direction: column; gap: 14px; }
+.box.strong { border-color: var(--a);     background: var(--a-8); }  /* そのページの結論、推奨の案、大きな論点 */
+.box.mid    { border-color: var(--a-35);  background: var(--a-8); }  /* 進めている方向、決まったこと */
+.box.weak   { border-color: var(--frame); background: var(--cell); } /* 補足、ポイント */
+.box .lbl { font: 700 28px/1.3 var(--f); color: var(--a-ink); }
+.box.weak .lbl { color: var(--sub); }
+.box h3 { font: 700 34px/1.4 var(--f); }
+.box p { font: 400 28px/1.6 var(--f); }
+.flag { align-self: flex-start; margin: -60px 0 4px -8px; padding: 8px 20px; border-radius: 999px; background: var(--a); color: var(--ink); font: 700 24px/1 var(--f); }
+
+/* ===== 部品 ===== */
+ol.pts { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 44px; flex: 1.3; }
+ol.pts li { display: flex; gap: 24px; align-items: flex-start; font: 400 30px/1.6 var(--f); }
+ol.pts .n { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 6px solid var(--a); display: flex; align-items: center; justify-content: center; font: 700 26px/1 var(--f); }
+ol.pts b { display: block; font-weight: 700; }
+.big { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.big .num { font: 700 260px/1.1 var(--f); color: var(--a-ink); }
+.big .num small { font-size: 96px; margin-left: 16px; }
+.big .cap { font: 400 30px/1.6 var(--f); }
+.big .vs { font: 400 28px/1.6 var(--f); color: var(--sub); }
+.flow { display: flex; align-items: center; gap: 20px; }
+.flow .box { flex: 1; height: 220px; justify-content: center; padding: 28px 36px; }
+.arrow { flex: none; width: 56px; height: 8px; background: var(--line); position: relative; }
+.arrow::after { content: ''; position: absolute; right: -4px; top: -12px; border: 16px solid transparent; border-left: 22px solid var(--line); border-right: 0; }
+
+/* 表紙：左のアクセントの面に、サービス名・プロジェクト名と月・更新日時 */
+.cover .face { position: absolute; left: 0; top: 0; bottom: 0; width: 640px; background: var(--a); }
+.cover .who { position: absolute; left: 96px; right: 64px; bottom: 96px; display: flex; flex-direction: column; gap: 12px; }
+.cover .svc { font: 700 44px/1.2 var(--f); }
+.cover .prj { font: 700 30px/1.4 var(--f); }
+.cover .stamp { font: 400 24px/1.4 var(--f); }
+.cover h1 { position: absolute; left: 760px; top: 340px; font: 700 80px/1.3 var(--f); }
+.cover .promise { position: absolute; left: 760px; top: 600px; font: 700 36px/1.5 var(--f); }
+
+/* 目次 */
+.toc { position: absolute; left: 192px; right: 240px; top: 260px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 48px; }
+.toc li { display: flex; align-items: center; gap: 32px; font: 700 40px/1.4 var(--f); }
+.toc .n { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 6px solid var(--a); display: flex; align-items: center; justify-content: center; font: 700 30px/1 var(--f); }
+.toc .p { font: 400 30px/1 var(--f); color: var(--sub); }
+
+/* ===== フィルムストリップ（画面の左。印刷と狭い画面では出さない。F キーで出し入れ） ===== */
+@media screen and (min-width: 900px) {
+  body { padding-left: 220px; }
+  .strip { position: fixed; left: 0; top: 0; bottom: 0; width: 220px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable;
+    background: #F2F1EC; border-right: 1px solid #D0CEC8; padding: 12px 4px 12px 2px; z-index: 10; }
+  .thumb { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 10px; cursor: pointer; }
+  .thumb .tn { width: 22px; text-align: right; font-size: 12px; color: #7A7A7A; padding-top: 2px; flex: none; }
+  .thumb .tb { width: 176px; height: 99px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #D0CEC8; border-radius: 2px; flex: none; }
+  .thumb.cur .tb { box-shadow: 0 0 0 3px var(--a); }
+  .thumb.cur .tn { color: var(--ink); font-weight: 700; }
+  .thumb .ti { width: 1920px; height: 1080px; zoom: .0917; pointer-events: none; }
+  .strip .slide { zoom: 1 !important; box-shadow: none !important; }
+}
+@media screen and (max-width: 899px) { .strip { display: none; } }
+@media screen { html.nostrip .strip { display: none; } html.nostrip body { padding-left: 0; } }
+@media print { .strip { display: none; } }
+</style>
+</head>
+<body>
+
+<!--
+  ページの約束（SKILL.md の「ページの骨組み」）
+  - 1 ページは <section class="slide" id="…"> 1 つ。id はページ間リンクの飛び先になる
+  - data-strength は構成案の強さ（strong / mid / calm）。マーカーは strong のページだけ
+  - data-group は構成案の「まとまり」。同じ手順の続きのページに同じ名前を付ける
+-->
+
+<section class="slide cover" id="cover" data-strength="calm">
+  <div class="face">
+    <div class="who">
+      <p class="svc">サービス名</p>
+      <p class="prj">プロジェクト名　2026年12月</p>
+      <p class="stamp" data-stamp></p>
+    </div>
+  </div>
+  <h1>資料の<br>タイトル</h1>
+  <p class="promise">誰に何を約束する資料かを<br>一文で書く</p>
+</section>
+
+<section class="slide" id="toc" data-strength="calm">
+  <div class="bar"></div>
+  <div class="head"><h1>目次</h1></div>
+  <div class="rule"></div>
+  <ol class="toc">
+    <li><span class="n">1</span><span>前提</span><a class="pref p" href="#premise"></a></li>
+    <li><span class="n">2</span><span>見落としが減る理由</span><a class="pref p" href="#effect"></a></li>
+    <li><span class="n">3</span><span>論点</span><a class="pref p" href="#issue"></a></li>
+  </ol>
+  <p class="pno"></p>
+</section>
+
+<section class="slide" id="premise" data-strength="mid">
+  <div class="bar"></div>
+  <div class="head"><span class="tag" data-sec="red">セクション名</span><h1>一言のタイトル</h1></div>
+  <div class="rule"></div>
+  <p class="lead">誰が何をするかを先に書いたリード文。<br>理由まで書くと、後ろの論点につながる</p>
+  <div class="main">
+    <ol class="pts">
+      <li><span class="n">1</span><span><b>要点を太字の一文で</b>補足は本文の色で1行</span></li>
+      <li><span class="n">2</span><span><b>要点を太字の一文で</b>補足は本文の色で1行</span></li>
+      <li><span class="n">3</span><span><b>要点を太字の一文で</b>補足は本文の色で1行</span></li>
+    </ol>
+    <div class="box weak" style="flex:1; align-self:flex-end">
+      <p class="lbl">ポイント</p>
+      <p>補足は弱の箱に書く</p>
+    </div>
+  </div>
+  <p class="pno"></p>
+</section>
+
+<section class="slide" id="effect" data-strength="strong">
+  <div class="bar"></div>
+  <div class="head"><span class="tag" data-sec="red">セクション名</span><h1>強のページ</h1></div>
+  <div class="rule"></div>
+  <p class="lead">マーカーは強のページのリードに1か所だけ。<br><span class="mk">ここで言い切ること</span>を引く</p>
+  <div class="main">
+    <div class="big">
+      <div class="num">92.4<small>%</small></div>
+      <div class="cap">何の数字か</div>
+      <div class="vs">時点と比較対象（説明用に作った例）</div>
+    </div>
+  </div>
+  <p class="src">出典：〇〇</p>
+  <p class="pno"></p>
+</section>
+
+<section class="slide" id="issue" data-strength="strong">
+  <div class="bar"></div>
+  <div class="head"><span class="tag" data-sec="blue">論点1</span><span class="done">相談済み</span><h1>問いをタイトルにする</h1></div>
+  <div class="rule"></div>
+  <p class="lead">案を並べ、推奨に印を付ける。<br>相談で出た方向は中の箱に書く（<a class="pref" href="#premise"></a>）</p>
+  <div class="main" style="top:420px; bottom:auto; height:400px">
+    <div class="box weak" style="flex:1"><h3>案①<br>一つ目の案</h3><p>案の中身を<br>短く書く</p></div>
+    <div class="box strong" style="flex:1"><span class="flag">推奨</span><h3>案②<br>二つ目の案</h3><p>案の中身を<br>短く書く</p></div>
+    <div class="box mid" style="flex:1"><p class="lbl">進めている方向</p><p>相談で出た方向と、<br>次に受け取るもの</p></div>
+  </div>
+  <p class="pno"></p>
+</section>
+
+<script>
+{
+  const d = document.documentElement
+  const pad = (n) => String(n).padStart(2, '0')
+  const fmt = (t) => `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())} 更新`
+  const slides = [...document.querySelectorAll('section.slide')]
+
+  // 更新日時：書き出しのときはスクリプトが入れた値、画面で開いたときはファイルの更新時刻
+  const stamp = window.__STAMP__ || d.dataset.stamp || fmt(new Date(document.lastModified))
+  document.querySelectorAll('[data-stamp]').forEach((el) => { el.textContent = stamp })
+  document.title = `${document.title.replace(/（[^（）]*更新）$/, '')}（${stamp}）`
+
+  // ページ番号とページ間リンクの番号
+  slides.forEach((s, i) => s.querySelectorAll('.pno').forEach((p) => { p.textContent = String(i + 1) }))
+  document.querySelectorAll('a.pref').forEach((a) => {
+    const i = slides.findIndex((s) => '#' + s.id === a.getAttribute('href'))
+    a.textContent = i >= 0 ? `p${i + 1}` : 'p?'
+  })
+
+  // 画面：各ページを .page で包み、縮小率を計算する
+  slides.forEach((s) => { const p = document.createElement('div'); p.className = 'page'; s.before(p); p.append(s) })
+  const pages = [...document.querySelectorAll('.page')]
+  const strip = document.createElement('nav')
+  strip.className = 'strip'
+  pages.forEach((page, i) => {
+    const t = document.createElement('div')
+    t.className = 'thumb'
+    const clone = page.querySelector('.slide').cloneNode(true)
+    clone.removeAttribute('id')
+    clone.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'))
+    t.innerHTML = `<span class="tn">${i + 1}</span><div class="tb"><div class="ti"></div></div>`
+    t.querySelector('.ti').append(clone)
+    t.addEventListener('click', () => scrollTo({ top: page.offsetTop }))
+    strip.append(t)
+  })
+  document.body.prepend(strip)
+  const thumbs = [...strip.children]
+
+  // 縮小率はフィルムストリップの幅を引いた画面で計算する
+  function fit() {
+    const side = d.clientWidth >= 900 && !d.classList.contains('nostrip') ? 220 : 0
+    d.style.setProperty('--fit', Math.min(1, (d.clientWidth - side - 48) / 1920, (d.clientHeight - 48) / 1080))
+    d.style.setProperty('--vh', d.clientHeight + 'px')
+  }
+  addEventListener('resize', fit)
+  fit()
+
+  let cur = -1
+  function mark() {
+    const i = Math.max(0, Math.min(pages.length - 1, Math.round(scrollY / d.clientHeight)))
+    if (i === cur) return
+    thumbs[cur]?.classList.remove('cur')
+    thumbs[i].classList.add('cur')
+    // 先頭と末尾では端までスクロールし、それ以外は今のページを真ん中に置く
+    if (i === 0) strip.scrollTop = 0
+    else if (i === pages.length - 1) strip.scrollTop = strip.scrollHeight
+    else thumbs[i].scrollIntoView({ block: 'center' })
+    cur = i
+  }
+  addEventListener('scroll', mark, { passive: true })
+  mark()
+
+  // ページ送りはキーで前後のページの先頭へ移す。F キーでフィルムストリップを出し入れする
+  const NEXT = ['ArrowDown', 'ArrowRight', 'PageDown', ' '], PREV = ['ArrowUp', 'ArrowLeft', 'PageUp']
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    if (e.key.toLowerCase() === 'f') {
+      d.classList.toggle('nostrip')
+      fit()
+      scrollTo({ top: pages[cur].offsetTop })
+      return
+    }
+    const step = NEXT.includes(e.key) ? 1 : PREV.includes(e.key) ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    const i = Math.max(0, Math.min(pages.length - 1, Math.round(scrollY / d.clientHeight) + step))
+    scrollTo({ top: pages[i].offsetTop })
+  })
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+html-slides skill
+
+この skill は MIT License で提供する。出典は次のとおり。
+
+- SKILL.md と references/figures.md のデザインの規範（ページの骨組み、強弱、色の役割、余白、強調、要点の並べ方、図の型と組み方、データのグラフ、アイコン、改行、やらないこと、仕上げの目視、最終チェック）は、yoshitakagiii/natural-slides（MIT）を元にし、HTML を正として Google スライドに変換する前提に合わせて改変した。 https://github.com/yoshitakagiii/natural-slides
+- SKILL.md の中身の作り方のうち、一つの具体例を全ページで通す規範、ページの役割、タイトルとリードと図の分担、入出力で濃さを作る規範と、scripts/check.ts の構造の検査（タイトルの句読点と重複、リードの行数、同じ形のページの連続、大きな数字の並び、通し番号）とタイトルとリードの一覧は、yuu551/jinno-slide-kit（MIT）を参考にし、文面とコードはこの skill に合わせて書き起こした。 https://github.com/yuu551/jinno-slide-kit
+
+この skill と出典の著作権表示は次のとおり。下に記す MIT License の許諾表示は、これらすべてに共通する。
+
+  Copyright (c) 2026 Hibiki Yonahara
+  Copyright (c) 2026 Yoshitaka Takagi
+  Copyright (c) 2026 Yudai Jinno
+
+--------------------------------------------------------------------------
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------
