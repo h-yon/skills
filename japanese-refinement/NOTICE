@@ -4,8 +4,8 @@ japanese-refinement skill
 
 - 文章規範の各節は、k16shikano の gist「日本語技術文書の文章規範」（Unlicense）を元にしている。 https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d
 - 「生成残渣の除去」「推敲時の点検」「出力の作法」は、kotek-7/dotfiles の sanitize-artifacts から着想を得て、表現と例を独立に書き起こした。原典にライセンス表記はない。 https://github.com/kotek-7/dotfiles/blob/main/dot_agents/skills/sanitize-artifacts/SKILL.md
-- 比喩動詞と術語の直訳の語彙、話し言葉の範囲、擬人化の境界、含みを残す規則、定型の導入と結び、数の宣言、目的や理由の切り出し、間を作るだけの読点、太字の表示、補助動詞と形式名詞の表記は、nanaism/yomiyasu（MIT）を参考にし、文面と例文はこの skill の粒度で書き起こした。 https://github.com/nanaism/yomiyasu
-- 英語に訳し戻す判定、エンジニアの話し言葉と定着の判定基準、チャットの返答の名残、先回りの打ち消し、動作の名詞化、条件の消えた結論、二重否定と条件の入れ子、同じ型の反復、演出の語の外し方は、coji/natural-japanese（MIT）を参考にし、同様に書き起こした。 https://github.com/coji/natural-japanese
+- 比喩動詞と術語の直訳の語彙、話し言葉の範囲、擬人化の境界、含みを残す規則、定型の導入と結び、数の宣言、目的や理由の切り出し、間を作るだけの読点、太字の表示、補助動詞と形式名詞の表記、漢字 1 字や短い漢語にした直訳、人や物の動作を表す動詞の流用、主語と述語の間に挟まる節、中身の抜けた定型、原文にない内容を足さない規則は、nanaism/yomiyasu（MIT）を参考にし、文面と例文はこの skill の粒度で書き起こした。 https://github.com/nanaism/yomiyasu
+- 英語に訳し戻す判定、エンジニアの話し言葉と定着の判定基準、チャットの返答の名残、先回りの打ち消し、動作の名詞化、条件の消えた結論、二重否定と条件の入れ子、同じ型の反復、演出の語の外し方、括弧に入れるものの範囲、漢語や外来語を和語に開きすぎない規則、作業中だけの呼び名は、coji/natural-japanese（MIT）を参考にし、同様に書き起こした。 https://github.com/coji/natural-japanese
 - 「推敲時の点検」の直す深さと意味の照合は、AnIT012/nihongo（MIT）の推敲の深さの段階と、技術文書で意味を守る点検項目を参考にし、同様に書き起こした。 https://github.com/AnIT012/nihongo
 
 この skill と MIT の出典の著作権表示は次のとおり。下に記す MIT License の許諾表示は、これらすべてに共通する。
