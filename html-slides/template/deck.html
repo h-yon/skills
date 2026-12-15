@@ -215,7 +215,7 @@ ol.pts b { display: block; font-weight: 700; }
   const slides = [...document.querySelectorAll('section.slide')]
 
   // 更新日時：書き出しのときはスクリプトが入れた値、画面で開いたときはファイルの更新時刻
-  const stamp = window.__STAMP__ || d.dataset.stamp || fmt(new Date(document.lastModified))
+  const stamp = window.__STAMP__ || fmt(new Date(document.lastModified))
   document.querySelectorAll('[data-stamp]').forEach((el) => { el.textContent = stamp })
   document.title = `${document.title.replace(/（[^（）]*更新）$/, '')}（${stamp}）`
 

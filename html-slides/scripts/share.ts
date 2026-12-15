@@ -1,4 +1,4 @@
-// 共有用の 1 ファイル版を作る。img/ の画像を data URI に埋め込み、<html> に書き出した日時を入れる
+// 共有用の 1 ファイル版を作る。img/ の画像を data URI に埋め込み、書き出した日時を入れる
 // 使い方: deno run -A <skill>/scripts/share.ts [deck.html] [出力のファイル名]
 // 出力: out/<出力のファイル名>（省略時は <title> の資料名.html）
 import { deckPath, stamp } from "./lib.ts";
@@ -27,9 +27,10 @@ html = html.replace(/src=(["'])(?:\.\/)?(img\/[^"']+)\1/g, (_, _q, p) => `src="$
 const left = [...html.matchAll(/<img[^>]+src=["']?(?!data:)([^"'\s>]+)/g)].map((m) => m[1]);
 if (left.length) throw new Error(`埋め込めていない画像が残っている（img/ に置いて参照する）: ${left.join(", ")}`);
 
-// 更新日時を <html data-stamp> に入れる。表紙と <title> はこの値で描かれる
+// 更新日時を window.__STAMP__ に入れる。表紙と <title> はこの値で描かれる。
+// <html> の data-stamp 属性では渡さない（[data-stamp] を書き換える資料側の処理が <html> に当たり、本文が消える）
 const s = stamp();
-html = html.replace(/<html([^>]*)>/, (_, attrs) => `<html${attrs.replace(/\s*data-stamp="[^"]*"/, "")} data-stamp="${s}">`);
+html = html.replace("</head>", `<script>window.__STAMP__ = "${s}"</script>\n</head>`);
 
 const entities: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
 // ファイル名に使えない文字は - にする
