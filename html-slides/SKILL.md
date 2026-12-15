@@ -258,9 +258,9 @@ license: MIT
 | `deno run -A <skill>/scripts/share.ts` | 画像を埋め込み、書き出した日時を入れた 1 ファイル版を `out/<資料名>.html` に作る |
 | `deno run -A <skill>/scripts/gslides.ts` | Google スライド用の `out/deck.pptx` を作る |
 
-- どのスクリプトも Google Chrome で `deck.html` を開き、書体が Google Fonts から読めたことを確かめてから描く。読めていなければ止まる
+- check、render、gslides は、インストール済みの Google Chrome（`playwright install` で入れるブラウザは不要）で `deck.html` を開き、書体が Google Fonts から読めたことを確かめてから描く。読めていなければ止まる
 - render は、PDF を画像にするのに `pdftoppm`（poppler）を、並べるのに ImageMagick の `montage` を使う
-- Playwright の起動や操作で失敗したときは、Chrome の自動更新で古い Playwright との組み合わせが壊れた可能性がある。skill のリポジトリの `scripts/` で `deno outdated` を流して確かめ、`deno update` で上げ、雛形で 4 本とも動くことを確かめてからコミットする
+- Playwright の起動や操作で失敗したときは、Chrome の自動更新で古い Playwright との組み合わせが壊れた可能性がある。skill のリポジトリの `scripts/` で `deno outdated` を流して確かめ、`deno update --frozen=false` で上げ（lock を固定しているので、`--frozen=false` がないと `deno.json` だけが書き換わって失敗する）、雛形で 4 本とも動くことを確かめてからコミットする
 
 ### 画面で見るとき
 
